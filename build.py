@@ -511,28 +511,23 @@ def build(wiki=False, raw=None):
 
 # ---------------------------------------------------------------- wiki
 
-def wiki_algorithm(text):
-    """An algorithm fence as the wiki shows it: a bold caption, one line per step."""
-    lines = [l for l in text.split('\n') if l.strip()]
-    out, para = ['**%s**' % lines[0].strip()], []
-    for line in lines[1:]:
-        depth = (len(line) - len(line.lstrip(' '))) // 2
-        st = line.strip()
-        if st.startswith('$$') and st.endswith('$$'):
-            out.extend([' \\\n'.join(para), st])
-            para = []
-            continue
-        st = re.sub(r'^(for|if|else|end for|end if|return)\b', r'**\1**', st)
-        st = re.sub(r'\bthen$', '**then**', st)
-        para.append('&nbsp;' * 4 * depth + st)
-    out.append(' \\\n'.join(para))
-    return '\n\n'.join(x for x in out if x)
+def wiki_math(text):
+    """GitHub's delimiters: $`...`$ inline, a math fence for a display line. Code stays."""
+    def prose(seg):
+        parts = re.split(r'(``.+?``|`[^`\n]*`)', seg)
+        for k in range(0, len(parts), 2):
+            parts[k] = re.sub(r'^\$\$(.+?)\$\$$', r'```math\n\1\n```', parts[k], flags=re.M)
+            parts[k] = re.sub(r'(?<!\$)\$([^$\n]+?)\$', r'$`\1`$', parts[k])
+        return ''.join(parts)
+    parts = re.split(r'(^ *```.*?^ *```\n?)', text, flags=re.S | re.M)
+    return ''.join(p if k % 2 else prose(p) for k, p in enumerate(parts))
 
 
 def wiki_page(text):
-    """The wiki copy of a page: no title line, a line of section links, algorithms as text."""
+    """The wiki copy of a page: no title line, a line of section links, no Algorithms subsection."""
     text = re.sub(r'^# [^\n]*\n+', '', text)
-    text = re.sub(r'```algorithm\n(.*?)```', lambda m: wiki_algorithm(m.group(1)), text, flags=re.S)
+    text = re.sub(r'^### Algorithms\n.*?(?=^#|\Z)', '', text, flags=re.S | re.M)
+    text = wiki_math(text)
     ids, links = set(), []
     for h in re.findall(r'^## (.+)$', text, flags=re.M):
         s, k = slug(h), 1
@@ -541,7 +536,7 @@ def wiki_page(text):
         ids.add(s)
         links.append('[%s](#%s)' % (h, s))
     author, _, rest = text.partition('\n\n')
-    return '%s\n\n%s\n\n%s' % (author, ' · '.join(links), rest)
+    return '%s\n\n%s\n\n%s' % (author, ' · '.join(links), rest.rstrip('\n') + '\n')
 
 
 if __name__ == '__main__':
