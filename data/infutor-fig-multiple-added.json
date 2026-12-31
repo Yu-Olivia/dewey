@@ -1,0 +1,172 @@
+{
+ "label": "Matches added, percent of the group",
+ "short": "People with several households",
+ "aspect": 0.75,
+ "x": {
+  "domain": [
+   0.4,
+   3.6
+  ],
+  "ticks": [
+   [
+    1,
+    "Gender"
+   ],
+   [
+    2,
+    "Gender + bound"
+   ],
+   [
+    3,
+    "Gender + birth year"
+   ]
+  ],
+  "label": ""
+ },
+ "y": {
+  "domain": [
+   0,
+   26
+  ],
+  "label": "Matches added, percent of the group"
+ },
+ "options": [
+  {
+   "name": "year",
+   "label": "Year",
+   "value": "2017",
+   "options": [
+    {
+     "value": "2017",
+     "label": "SY 2017\u201318"
+    },
+    {
+     "value": "2021d",
+     "label": "SY 2021\u201322, same-year test"
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "type": "bar",
+   "x": 0.8,
+   "y": 13.20525812483051,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 1.2,
+   "y": 5.7277022108673625,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 1.8,
+   "y": 25.021766124773418,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 2.2,
+   "y": 3.20283173715085,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 2.8,
+   "y": 24.744872471918132,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 3.2,
+   "y": 2.8945377731470248,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2017"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 0.8,
+   "y": 18.716707348320366,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2021d"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 1.2,
+   "y": 5.227030598896875,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2021d"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 1.8,
+   "y": 25.22487289792726,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2021d"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 2.2,
+   "y": 2.597332542176311,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2021d"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 2.8,
+   "y": 23.044246355508207,
+   "width": 0.38,
+   "cls": "grey",
+   "when": {
+    "year": "2021d"
+   }
+  },
+  {
+   "type": "bar",
+   "x": 3.2,
+   "y": 2.0646501153021455,
+   "width": 0.38,
+   "cls": "s1",
+   "when": {
+    "year": "2021d"
+   }
+  }
+ ]
+}

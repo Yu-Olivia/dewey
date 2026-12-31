@@ -1,0 +1,122 @@
+{
+ "label": "Commute coefficient, base and housing",
+ "aspect": 0.75,
+ "x": {
+  "domain": [
+   0.5,
+   2.5
+  ],
+  "ticks": [
+   [
+    1,
+    "Old match"
+   ],
+   [
+    2,
+    "c0"
+   ]
+  ],
+  "label": "Match"
+ },
+ "y": {
+  "label": "Commute coefficient"
+ },
+ "layers": [
+  {
+   "type": "rule",
+   "y": 0
+  },
+  {
+   "type": "line",
+   "cls": "s1 thin",
+   "dash": null,
+   "points": [
+    [
+     0.9,
+     0.0029228881799999995
+    ],
+    [
+     0.9,
+     0.02153849582
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s1",
+   "shape": "circle",
+   "x": 0.9,
+   "y": 0.012230692,
+   "label": null
+  },
+  {
+   "type": "line",
+   "cls": "s2 thin",
+   "dash": true,
+   "points": [
+    [
+     1.1,
+     0.0014750393919999993
+    ],
+    [
+     1.1,
+     0.020497132608000002
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s2",
+   "shape": "triangle",
+   "x": 1.1,
+   "y": 0.010986086,
+   "label": null
+  },
+  {
+   "type": "line",
+   "cls": "s1 thin",
+   "dash": null,
+   "points": [
+    [
+     1.9,
+     0.0008284234160000018
+    ],
+    [
+     1.9,
+     0.018918137183999997
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s1",
+   "shape": "circle",
+   "x": 1.9,
+   "y": 0.0098732803,
+   "label": "Base"
+  },
+  {
+   "type": "line",
+   "cls": "s2 thin",
+   "dash": true,
+   "points": [
+    [
+     2.1,
+     -0.0006198768000000004
+    ],
+    [
+     2.1,
+     0.017698145999999998
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s2",
+   "shape": "triangle",
+   "x": 2.1,
+   "y": 0.0085391346,
+   "label": "Housing"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "label": "Coefficient on log local price times travel time",
+ "aspect": 0.75,
+ "x": {
+  "domain": [
+   0.5,
+   2.5
+  ],
+  "ticks": [
+   [
+    1,
+    "Old match"
+   ],
+   [
+    2,
+    "c0"
+   ]
+  ],
+  "label": "Match"
+ },
+ "y": {
+  "label": "Coefficient on log local price \u00d7 travel time"
+ },
+ "layers": [
+  {
+   "type": "rule",
+   "y": 0
+  },
+  {
+   "type": "line",
+   "cls": "s1 thin",
+   "points": [
+    [
+     1,
+     -0.058618936479999995
+    ],
+    [
+     1,
+     0.02800537248
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s1",
+   "x": 1,
+   "y": -0.015306782
+  },
+  {
+   "type": "line",
+   "cls": "s1 thin",
+   "points": [
+    [
+     2,
+     -0.05999445344
+    ],
+    [
+     2,
+     0.022281011439999998
+    ]
+   ]
+  },
+  {
+   "type": "dot",
+   "cls": "s1",
+   "x": 2,
+   "y": -0.018856721
+  }
+ ]
+}
